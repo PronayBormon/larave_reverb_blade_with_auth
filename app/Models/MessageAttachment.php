@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class MessageAttachment extends Model
+{
+    protected $fillable = ['message_id', 'type', 'file_path'];
+
+    public function message()
+    {
+        return $this->belongsTo(Message::class);
+    }
+
+    public function getFilePathAttribute($value)
+    {
+        if (request()->is('api/*')) {
+            return url($value);
+        }
+        return $value;
+    }
+}
